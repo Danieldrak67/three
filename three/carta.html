@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Mi Amor - 3 Meses Juntos</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(45deg, #ff9a9e 0%, #fad0c4 50%, #ffecd2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Partículas de corazones */
+        .heart-particle {
+            position: fixed;
+            font-size: 20px;
+            animation: floatUp 8s linear infinite;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Pantalla de inicio */
+        .inicio {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            transition: opacity 1s ease;
+        }
+
+        .inicio.oculto {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .inicio h2 {
+            color: white;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            text-align: center;
+            padding: 0 20px;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .btn-comenzar {
+            background: white;
+            color: #764ba2;
+            padding: 20px 50px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.3em;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+        }
+
+        .btn-comenzar:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        }
+
+        /* Contenedor principal */
+        .container {
+            background: rgba(255, 255, 255, 0.98);
+            padding: 60px 50px;
+            border-radius: 40px;
+            box-shadow: 0 30px 80px rgba(255, 107, 157, 0.4);
+            max-width: 800px;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            animation: aparecer 2s ease;
+            margin: 20px;
+            border: 3px solid rgba(255, 105, 180, 0.3);
+        }
+
+        @keyframes aparecer {
+            0% {
+                opacity: 0;
+                transform: scale(0.8) translateY(50px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        /* Efecto de brillo en el borde */
+        .container::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #ff6b9d, #c44569, #ff6b9d);
+            border-radius: 40px;
+            z-index: -1;
+            opacity: 0.5;
+            filter: blur(10px);
+            animation: brillo 3s infinite;
+        }
+
+        @keyframes brillo {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 0.8; }
+        }
+
+        h1 {
+            background: linear-gradient(45deg, #ff1493, #ff69b4, #ff1493);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            letter-spacing: 4px;
+            animation: tituloGradiente 3s infinite;
+        }
+
+        @keyframes tituloGradiente {
+            0%, 100% { filter: hue-rotate(0deg); }
+            50% { filter: hue-rotate(20deg); }
+        }
+
+        .fecha {
+            background: linear-gradient(90deg, #ff6b9d, #c44569);
+            color: white;
+            font-size: 1.3em;
+            padding: 15px 30px;
+            border-radius: 50px;
+            margin: 20px auto;
+            display: inline-block;
+            font-weight: 600;
+            box-shadow: 0 5px 20px rgba(255, 107, 157, 0.4);
+            animation: pulsarSuave 2s infinite;
+        }
+
+        @keyframes pulsarSuave {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .mensaje {
+            color: #333;
+            font-size: 1.2em;
+            line-height: 2;
+            margin: 30px 0;
+            text-align: justify;
+            padding: 0 20px;
+            position: relative;
+        }
+
+        .mensaje::first-letter {
+            font-size: 2em;
+            color: #ff1493;
+            font-weight: bold;
+        }
+
+        .separador {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 30px 0;
+        }
+
+        .separador::before,
+        .separador::after {
+            content: '';
+            flex: 1;
+            height: 2px;
+            background: linear-gradient(to right, transparent, #ff69b4, transparent);
+        }
+
+        .separador-icono {
+            margin: 0 20px;
+            font-size: 2em;
+            animation: girar 3s infinite;
+        }
+
+        @keyframes girar {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(15deg) scale(1.2); }
+        }
+
+        .corazon-grande {
+            font-size: 5em;
+            margin: 30px 0;
+            animation: latidoGrande 1.5s infinite;
+            filter: drop-shadow(0 0 20px rgba(255, 20, 147, 0.5));
+        }
+
+        @keyframes latidoGrande {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.2); }
+            50% { transform: scale(1); }
+            75% { transform: scale(1.1); }
+        }
+
+        .mensaje-final {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-size: 1.8em;
+            font-weight: bold;
+            padding: 30px;
+            border-radius: 25px;
+            margin: 40px 0;
+            letter-spacing: 2px;
+            box-shadow: 0 10px 40px rgba(102, 126, 234, 0.4);
+            animation: resplandecer 2s infinite;
+        }
+
+        @keyframes resplandecer {
+            0%, 100% { box-shadow: 0 10px 40px rgba(102, 126, 234, 0.4); }
+            50% { box-shadow: 0 10px 60px rgba(102, 126, 234, 0.7); }
+        }
+
+        .firma {
+            margin-top: 40px;
+            color: #666;
+            font-style: italic;
+            font-size: 1.2em;
+            padding: 20px;
+            border-top: 2px solid rgba(255, 105, 180, 0.3);
+        }
+
+        /* Estrellas brillantes */
+        .estrella {
+            position: fixed;
+            color: #ffd700;
+            font-size: 20px;
+            animation: titilar 2s infinite;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes titilar {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.3); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 40px 30px;
+                margin: 10px;
+            }
+            
+            h1 {
+                font-size: 2.5em;
+            }
+            
+            .mensaje {
+                font-size: 1.1em;
+                text-align: left;
+            }
+            
+            .inicio h2 {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Pantalla de inicio -->
+    <div class="inicio" id="pantallaInicio">
+        <h2>💕 Haz clic para abrir tu carta de amor 💕</h2>
+        <button class="btn-comenzar" id="btnComenzar">Abrir Carta ❤️</button>
+    </div>
+
+    <!-- Audio de fondo -->
+    <audio id="audioPlayer" loop>
+        <source src="cancion.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="container">
+        <h1>PARA MI AMOR 💖</h1>
+        
+        <div class="fecha">🌹 8 de Noviembre de 2025 - 3 Meses Juntos 🌹</div>
+        
+        <div class="corazon-grande">💕</div>
+        
+        <div class="mensaje">
+            Mi vida, sé que me demoré un poco en darte esta sorpresa, pero quería que fuera especial. Hoy celebramos 3 meses juntos y quiero que sepas que cada momento a tu lado está grabado en mi corazón. Me enamoré perdidamente de ti, de tu esencia única, de tu forma de ser auténtica, de cómo me miras y haces que todo tenga sentido, de tu risa que ilumina hasta mis días más oscuros, de tu ternura infinita y de ese corazón tan puro y hermoso que tienes.
+        </div>
+
+        <div class="separador">
+            <div class="separador-icono">✨</div>
+        </div>
+
+        <div class="mensaje">
+            Mi niña linda, quiero que sepas que esto no tiene un final porque yo quiero un futuro a tu lado. Quiero que estés en mis mañanas cuando despierte y en mis noches cuando cierre los ojos. Gracias por todo lo que haces por mí, por tu ayuda, por tu tiempo, por tu atención. Eres esa persona perfecta que nunca esperé encontrar, pero que me hiciste ver las cosas diferentes. Todo es lindo a tu lado, mi niña hermosa.
+        </div>
+
+        <div class="separador">
+            <div class="separador-icono">💫</div>
+        </div>
+
+        <div class="mensaje">
+            Conta conmigo siempre, a pesar de todo lo que pase. Siempre voy a estar con vos porque te amo con todo mi ser. Eres mi persona favorita, mi refugio, mi hogar. Cada día contigo es un regalo que atesoro. Prometo estar presente, amarte mejor cada día, y construir contigo todos esos sueños que compartimos. Esto que tenemos es especial, único, y quiero cuidarlo por siempre.
+        </div>
+
+        <div class="corazon-grande">💗</div>
+
+        <div class="mensaje-final">
+            TE AMO HOY, MAÑANA Y SIEMPRE<br>
+            MI NIÑA LINDA
+        </div>
+
+        <div class="firma">
+            Con todo mi corazón y mi alma,<br>
+            Tu amor que siempre estará contigo ❤️<br>
+            <em>Gracias por estos 3 meses maravillosos, por muchos más a tu lado</em>
+        </div>
+    </div>
+
+    <script>
+        // Crear partículas de corazones
+        function crearCorazonParticula() {
+            const corazones = ['❤️', '💕', '💖', '💗', '💓', '💝', '💘'];
+            const corazon = document.createElement('div');
+            corazon.className = 'heart-particle';
+            corazon.textContent = corazones[Math.floor(Math.random() * corazones.length)];
+            corazon.style.left = Math.random() * 100 + 'vw';
+            corazon.style.animationDuration = (Math.random() * 4 + 6) + 's';
+            corazon.style.animationDelay = Math.random() * 3 + 's';
+            document.body.appendChild(corazon);
+
+            setTimeout(() => corazon.remove(), 12000);
+        }
+
+        // Crear estrellas
+        function crearEstrella() {
+            const estrella = document.createElement('div');
+            estrella.className = 'estrella';
+            estrella.textContent = '✨';
+            estrella.style.left = Math.random() * 100 + 'vw';
+            estrella.style.top = Math.random() * 100 + 'vh';
+            estrella.style.animationDelay = Math.random() * 2 + 's';
+            document.body.appendChild(estrella);
+        }
+
+        // Inicializar partículas
+        setInterval(crearCorazonParticula, 800);
+        for (let i = 0; i < 20; i++) {
+            crearEstrella();
+        }
+
+        // Pantalla de inicio y reproducir música
+        document.getElementById('btnComenzar').addEventListener('click', function() {
+            const audio = document.getElementById('audioPlayer');
+            
+            // Reproducir música
+            audio.play().catch(err => {
+                console.log('La música se reproducirá cuando el usuario interactúe');
+            });
+            
+            // Ocultar pantalla de inicio
+            document.getElementById('pantallaInicio').classList.add('oculto');
+            setTimeout(() => {
+                document.getElementById('pantallaInicio').style.display = 'none';
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
